@@ -60,6 +60,13 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# CORS_ALLOWED_ORIGINS = [
+#     "http://localhost:5173",  # vite ko host ho yo
+    
+# ]
+
+
+
 ROOT_URLCONF = 'core.urls'
 
 TEMPLATES = [
@@ -162,10 +169,10 @@ JAZZMIN_SETTINGS = {
     "site_title": "Vehice Rental System",
 
     # Title on the login screen (19 chars max) (defaults to current_admin_site.site_header if absent or None)
-    "site_header": "SahYaatri",
+    "site_header": "SahaYaatri",
 
     # Title on the brand (19 chars max) (defaults to current_admin_site.site_header if absent or None)
-    "site_brand": "SahYaatri",
+    "site_brand": "SahaYaatri",
 
     # Logo to use for your site, must be present in static files, used for brand on top left
     "site_logo": None,
@@ -183,10 +190,10 @@ JAZZMIN_SETTINGS = {
     "site_icon": None,
 
     # Welcome text on the login screen
-    "welcome_sign": "Welcome to the SahYaatri",
+    "welcome_sign": "Welcome to the SahaYaatri",
 
     # Copyright on the footer
-    "copyright": "SahYatri pvt Ltd",
+    "copyright": "SahaYaatri.Pvt.Ltd",
 
     # List of model admins to search from the search bar, search bar omitted if excluded
     # If you want to use a single search field you dont need to use a list, you can use a simple string 
@@ -267,6 +274,7 @@ JAZZMIN_SETTINGS = {
     #############
     # UI Tweaks #
     #############
+    
     # Relative paths to custom CSS/JS scripts (must be present in static files)
     "custom_css": None,
     "custom_js": None,

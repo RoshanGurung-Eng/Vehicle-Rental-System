@@ -1,5 +1,5 @@
 from django.db import models
-from users.models import *
+from users.models import UserDetails
 
 # Create your models here.
 class VehicleCategory(models.Model):
@@ -15,7 +15,7 @@ class Vehicle(models.Model):
     description = models.TextField()
     category = models.ForeignKey(VehicleCategory, on_delete=models.SET_NULL,null=True,blank=True)
     product_img = models.ImageField(upload_to="product/", null=True, blank=True)
-    price= models.DecimalField(max_digits=10,decimal_places=2,default=0.00)
+    original_price= models.DecimalField(max_digits=10,decimal_places=2,default=0.00)
     rental_price = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -28,9 +28,7 @@ class VehicleOrders(models.Model):
         ('car', 'Car'),
         ('scooter', 'Scooter'),
     ]
-    name = models.CharField(max_length=255)
-    address = models.CharField(max_length=255)
-    phone = models.IntegerField(default=0)
+    
     vehicle = models.ForeignKey(Vehicle, on_delete=models.CASCADE, null=True, blank=True)
     vehicle_type = models.CharField(
         max_length=255,
@@ -52,4 +50,17 @@ class VehicleOrders(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.user.username
+        return f"{self.user.username if self.user else 'No User'} - {self.vehicle.title if self.vehicle else 'No Vehicle'}"
+    
+class VehicleRental(models.Model):
+    vehicle = models.ForeignKey(Vehicle, on_delete=models.CASCADE)
+    user_name = models.CharField(max_length=255)
+    user_email = models.EmailField()
+    rental_date = models.DateTimeField()
+    quantity = models.IntegerField(default=1)
+
+    def __str__(self):
+        return f"{self.user_name} rented {self.vehicle.title}"
+    
+
+    

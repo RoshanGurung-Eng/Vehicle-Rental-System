@@ -1,5 +1,6 @@
 from django.urls import path
 from .views import *
+from . import views
 
 urlpatterns = [
     #For Vehicle Categoris
@@ -17,5 +18,7 @@ urlpatterns = [
      #for Ordering Vehicle
     path("Vehicle-orders", VehicleOrdersCreateView.as_view(), name="Vehicle-orders-create"),  
     path("Vehicle-orders/<int:pk>", VehicleOrdersGetView.as_view(), name="Vehicle-orders-detail"),
+    #book-now
+    path('book-now', views.book_now, name='book_now'),    
 
 ]

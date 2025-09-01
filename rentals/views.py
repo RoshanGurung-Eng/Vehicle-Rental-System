@@ -82,4 +82,3 @@ class EsewaCallBackView(APIView):
             return Response({'error': 'Payment failed'}, status=400)
 
 
-

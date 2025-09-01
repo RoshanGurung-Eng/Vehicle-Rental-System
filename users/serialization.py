@@ -52,3 +52,11 @@ class LogoutSerializer(serializers.Serializer):
 
         except Exception as e:
             self.fail('invalid_token')
+
+class ContactMessageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactMessage
+        fields = ['name','email', 'subject','message']
+        email = serializers.EmailField(
+        error_messages={'invalid': 'Enter a valid email address.'}
+        )

@@ -7,6 +7,8 @@ from django.contrib.auth import get_user_model
 from rest_framework.views import APIView
 from django.contrib.auth import authenticate
 from rest_framework.status import HTTP_401_UNAUTHORIZED
+from rest_framework.generics import CreateAPIView
+
 # Create your views here.
 User = get_user_model()
 
@@ -34,6 +36,7 @@ class LoginView(APIView):
             )
         else:
             return Response({"error": "Wrong credentials"}, status=HTTP_401_UNAUTHORIZED)
+        
 class ChangePassword(generics.UpdateAPIView):
     queryset = User.objects.all()
     serializer_class = ChangePasswordSerializer
@@ -48,12 +51,7 @@ class LogoutView(APIView):
         
         except Exception as e:
             return Response({"error": str(e)})
-
-class LogoutView(APIView):
-    def post(self, request):
-        serializers = LogoutSerializer(data=request.data)
-        serializers.is_valid(raise_exception=True)
-        serializers.save()
-
-        return Response({"success": "Successfully logged out"}, status=200)
-
+        
+class ContactMessageCreateView(CreateAPIView):
+    queryset = ContactMessage.objects.all()
+    serializer_class = ContactMessageSerializer
